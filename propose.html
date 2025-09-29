@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Will You Accept?</title>
+  <style>
+    body {
+      background: url("pika.gif");
+      background-size: cover;
+      font-family: 'Arial', sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      color: white;
+      text-shadow: 2px 2px 5px black;
+    }
+    h1 {
+      font-size: 3em;
+      margin-bottom: 40px;
+    }
+    .btn {
+      padding: 15px 30px;
+      margin: 10px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .accept {
+      background-color: #28a745;
+      color: white;
+    }
+    .accept:hover {
+      background-color: #218838;
+    }
+    .reject {
+      background-color: #dc3545;
+      color: white;
+    }
+    .reject.moving {
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+  <h1>Will you be mine forever? 💖</h1>
+  <button class="btn accept" onclick="acceptProposal()">Accept 😁</button>
+  <button class="btn reject" id="rejectBtn" onclick="rejectProposal()">Reject 😢</button>
+
+  <script>
+    const rejectBtn = document.getElementById('rejectBtn');
+
+    function rejectProposal() {
+      rejectBtn.classList.add('moving'); // Add 'moving' class to enable absolute positioning
+      const x = Math.floor(Math.random() * (window.innerWidth - 100));
+      const y = Math.floor(Math.random() * (window.innerHeight - 100));
+      rejectBtn.style.left = `${x}px`;
+      rejectBtn.style.top = `${y}px`;
+    }
+
+    function acceptProposal() {
+      window.location.href = "thankyou.html";
+    }
+  </script>
+</body>
+</html>
